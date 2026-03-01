@@ -1,0 +1,10 @@
+apiVersion: 1
+
+datasources:
+  - name: k6
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    database: K6_DB
+    isDefault: true
+    editable: true
