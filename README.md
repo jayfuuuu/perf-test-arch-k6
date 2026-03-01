@@ -7,22 +7,26 @@
 ```
 .
 ├── README.md
-├── api
-│   ├── k6
-│   │   └── api.js
-│   └── pytest
-│       └── api.js
-├── requirement.txt
+├── docker
+│   ├── docker-compose.yml
+│   ├── k6_grafana.json
+│   └── grafana
+│       ├── entrypoint.sh
+│       └── provisioning
+│           ├── dashboards
+│           │   └── dashboard.yml
+│           └── datasources
+│               └── datasource.yml
 ├── scenarios
-│   ├── base_scenario.js
-│   ├── k6
-│   │   └── k6_scenario.js
-│   └── pytest
-│       └── pytest_scenario.js
+│   └── base_scenario.js
 └── tests
     ├── k6
+    │   ├── api.js
+    │   ├── scenario.js
     │   └── test.js
     └── pytest
+        ├── api.js
+        ├── scenario.js
         └── test.js
 ```
 
@@ -77,10 +81,30 @@ news     ✓ [=====================================] 50 VUs  30s
 ### `Requirement`
 
 * *k6*
-* *influxdb*
-* *grafana*
+* *Docker & Docker Compose*
 
-### `Installation for macOS`
+### `Quick Start (Docker)`
+
+```bash
+# Start InfluxDB and Grafana (with dashboard auto-imported)
+docker compose -f docker/docker-compose.yml up -d
+
+# Run k6 test
+k6 run --out influxdb=http://localhost:8086/K6_DB tests/k6/test.js
+
+# View results in Grafana
+# Open http://localhost:3000 (admin/admin)
+```
+
+```bash
+# Stop and remove containers
+docker compose -f docker/docker-compose.yml down
+
+# Stop and remove containers with volumes
+docker compose -f docker/docker-compose.yml down -v
+```
+
+### `Installation for macOS (without Docker)`
 
 ```
 for k6
@@ -93,7 +117,7 @@ for grafana
 > brew install grafana
 ```
 
-### `Usage`
+### `Usage (without Docker)`
 
 ```
 for influxdb

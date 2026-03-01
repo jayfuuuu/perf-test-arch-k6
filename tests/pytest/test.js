@@ -1,8 +1,8 @@
 import { check } from "k6";
 
-import { CONSTANT_ARRIVAL_RATE } from "../../scenarios/pytest/pytest_scenario.js";
+import { CONSTANT_ARRIVAL_RATE } from "./scenario.js";
 
-import { search_api } from "../../api/pytest/api.js";
+import { search_api } from "./api.js";
 
 export const options = {
   scenarios: {

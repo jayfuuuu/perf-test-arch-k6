@@ -5,13 +5,13 @@ const BASE_URL = "https://docs.pytest.org/en/stable/";
 const SEARCH = "search.html";
 
 export function search_api(q) {
-  /*** 搜尋文件網頁
-  q(str): 關鍵字
+  /*** Search documentation page
+  q(str): keyword
   ***/
   const url_with_params = new URLSearchParams([["q", q]]);
   const URL = `${BASE_URL.concat(SEARCH)}?${url_with_params.toString()}`;
   const params = {
-    tags: { my_custom_tag: "search_api" },
+    tags: { api_name: "search_api" },
   };
   let response = http.request("GET", URL, {}, params);
   return response;

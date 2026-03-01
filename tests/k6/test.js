@@ -3,29 +3,31 @@ import { check } from "k6";
 import {
   SHARED_ITERATIONS_SCENARIO,
   CONSTANT_VUS,
-} from "../../scenarios/k6/k6_scenario.js";
+  ARRIVAL_RATE_SCENARIO,
+} from "./scenario.js";
 
-import { contacts_api, news_api } from "../../api/k6/api.js";
+import { contacts_api, news_api, flip_coin_api } from "./api.js";
 
 export const options = {
   scenarios: {
     contacts: SHARED_ITERATIONS_SCENARIO,
     news: CONSTANT_VUS,
+    flip_coin: ARRIVAL_RATE_SCENARIO,
   },
 };
 
+function checkStatus200(res) {
+  check(res, { "is status 200": (r) => r.status === 200 });
+}
+
 export function contacts() {
-  let res = contacts_api();
-  check(res, {
-    "is status 200": (r) => r.status === 200,
-  });
-  // console.log(res);
+  checkStatus200(contacts_api());
 }
 
 export function news() {
-  let res = news_api();
-  check(res, {
-    "is status 200": (r) => r.status === 200,
-  });
-  // console.log(res);
+  checkStatus200(news_api());
+}
+
+export function flip_coin() {
+  checkStatus200(flip_coin_api());
 }
